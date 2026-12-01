@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Ángela Cruz, comunicación digital: experiencia, habilidades y proyectos de campañas, cultura y marketing.">
+<title>Portfolio Ángela Cruz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Concepto: el portfolio como una carpeta de cartulina. Portada marrón con pestaña,
+   páginas crema y los proyectos como piezas sueltas sobre la mesa. */
+:root {
+  --bg: #FFFEF5;
+  --ink: #2B1D00;
+  --muted: #6B5A3F;
+  --sand: #E5E0C8;
+  --line: #D6CFAE;
+  --accent: #8F5B0A;
+  --ochre: #E0A030;
+  --teal: #0A8CA6;
+  --indigo: #2A14B4;
+  --hero: #2B1D00;
+  --hero-ink: #FFFEF5;
+  --hero-tab: #6B5F50;
+  --hero-fold: #6B5A3F;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1308; --ink: #F4EFD8; --muted: #BDB296; --sand: #2B2112; --line: #43361F;
+    --accent: #E0A030; --teal: #3CC3DE; --indigo: #8F83FF;
+    --hero: #2B1D00; --hero-tab: #5A4F40; --hero-fold: #4A3C25;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1308; --ink: #F4EFD8; --muted: #BDB296; --sand: #2B2112; --line: #43361F;
+  --accent: #E0A030; --teal: #3CC3DE; --indigo: #8F83FF;
+  --hero: #2B1D00; --hero-tab: #5A4F40; --hero-fold: #4A3C25;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label {
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Portada ---------- */
+.hero {
+  background: var(--hero);
+  color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before { /* lengüeta de la carpeta */
+  content: "";
+  position: absolute; left: 0; top: 0;
+  width: min(46%, 520px); height: 150px;
+  background: var(--hero-tab);
+  border-bottom-right-radius: 56px;
+  opacity: .9;
+}
+.hero::after { /* pliegue trasero */
+  content: "";
+  position: absolute; right: 0; top: 120px;
+  width: 100%; height: 100px;
+  background: var(--hero-fold);
+  border-top-right-radius: 56px;
+  z-index: 0;
+  opacity: .55;
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+  padding-block: 40px 0;
+}
+.hero-id strong { display: block; font-weight: 600; font-size: 1.05rem; }
+.hero-id span { font-weight: 400; font-size: 1.05rem; opacity: .92; }
+.nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: .875rem; padding-top: 4px; }
+.nav a { text-decoration: none; opacity: .9; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.nav a:hover { border-bottom-color: var(--ochre); opacity: 1; }
+.hero-body { position: relative; padding-block: clamp(96px, 16vw, 168px) clamp(64px, 9vw, 104px); text-align: center; }
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.6rem, 12.4vw, 9.5rem);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--hero-ink);
+}
+.hero-line {
+  margin: 28px auto 0;
+  max-width: 34ch;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  opacity: .92;
+}
+.hero-mail { margin-top: 20px; font-size: .95rem; opacity: .85; overflow-wrap: anywhere; }
+.clip { position: absolute; right: clamp(0px, 4vw, 40px); top: clamp(24px, 5vw, 56px); width: 34px; height: auto; }
+
+/* ---------- Secciones ---------- */
+section { padding-block: clamp(56px, 9vw, 104px); }
+.section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: clamp(28px, 5vw, 48px); }
+.section-head h2 { font-size: clamp(2rem, 5vw, 3.1rem); }
+
+/* Sobre mí */
+.about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.about h2 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); margin-bottom: 24px; }
+.about p { max-width: 58ch; }
+.about p + p { margin-top: 16px; color: var(--muted); }
+.traits { margin-top: 28px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.polaroid {
+  background: var(--sand);
+  padding: 14px 14px 72px;
+  border: 1px solid var(--line);
+  transform: rotate(1.6deg);
+  max-width: 440px;
+  justify-self: center;
+  width: 100%;
+}
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; }
+.focus {
+  margin-top: clamp(40px, 7vw, 72px);
+  display: flex; flex-wrap: wrap; gap: 12px 28px;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.5rem, 4.4vw, 2.5rem); line-height: 1.1; letter-spacing: .01em;
+}
+.focus span:nth-child(1) { color: var(--ochre); }
+.focus span:nth-child(2) { color: var(--indigo); }
+.focus span:nth-child(3) { color: var(--teal); }
+
+/* Áreas, habilidades y herramientas */
+.band { background: var(--sand); }
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 56px); }
+.skills-grid h3 { font-size: 1.5rem; margin-bottom: 18px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+  background: var(--bg);
+}
+
+/* Proyectos */
+.project { border-top: 1px solid var(--line); }
+.project:first-of-type { border-top: 0; }
+.project-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(24px, 6vw, 80px); align-items: end; margin-bottom: clamp(24px, 4vw, 40px); }
+.project-head h3 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); margin-top: 10px; }
+.project-head p { color: var(--muted); max-width: 56ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: .78rem; color: var(--accent); font-weight: 500; letter-spacing: .04em; }
+.gallery { columns: 3 280px; column-gap: 16px; }
+.gallery.two { columns: 2 320px; }
+.gallery figure { margin: 0 0 16px; break-inside: avoid; }
+.gallery button {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: var(--sand);
+  cursor: zoom-in; line-height: 0; border-radius: 4px; overflow: hidden;
+  transition: border-color .15s, transform .15s;
+}
+.gallery button:hover { border-color: var(--accent); transform: translateY(-2px); }
+.gallery img { width: 100%; height: auto; display: block; }
+.gallery figcaption { margin-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+
+.findings { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 5vw, 56px); }
+.findings div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.findings h4 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; }
+.findings p { color: var(--muted); font-size: .95rem; }
+
+/* Contacto */
+.contact { background: var(--hero); color: var(--hero-ink); text-align: center; padding-bottom: calc(clamp(56px, 9vw, 104px) + 8px); }
+.contact h2 { font-weight: 700; font-size: clamp(2.4rem, 8vw, 4.8rem); }
+.contact p { margin-top: 12px; opacity: .85; }
+.mail-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.mail { font-size: clamp(1rem, 3.4vw, 1.35rem); overflow-wrap: anywhere; user-select: all; }
+.btn {
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+  color: var(--hero); background: var(--hero-ink); border: 0; border-radius: 999px; padding: 9px 20px;
+}
+.btn:hover { background: var(--ochre); }
+.btn.ghost { background: transparent; color: var(--hero-ink); border: 1.5px solid var(--hero-ink); text-decoration: none; display: inline-block; }
+.btn.ghost:hover { background: var(--hero-ink); color: var(--hero); }
+.foot { margin-top: 48px; font-size: .78rem; opacity: .6; }
+
+/* Visor */
+dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
+dialog::backdrop { background: rgba(20, 12, 0, .88); }
+dialog img { display: block; max-width: 96vw; max-height: 86vh; width: auto; height: auto; border-radius: 4px; background: var(--bg); }
+dialog .close { position: absolute; top: -44px; right: 0; background: var(--bg); color: var(--ink); border: 0; border-radius: 999px; padding: 8px 18px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+dialog p { color: #F4EFD8; text-align: center; font-size: .85rem; margin-top: 10px; }
+
+@media (max-width: 860px) {
+  .about, .project-head { grid-template-columns: minmax(0, 1fr); }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .findings { grid-template-columns: minmax(0, 1fr); }
+  .polaroid { transform: rotate(1deg); }
+  .hero::before { height: 130px; }
+  .clip { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-top { padding-top: 28px; }
+  .hero::before { width: 70%; }
+}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Portada: la lengüeta nace del nombre, así que siempre lo contiene */
+.hero::before { display: none; }
+.hero-top { --tp: 40px; }
+.hero-id { position: relative; }
+.hero-id::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--tp)); bottom: -56px; left: -100vw; right: -120px; background: var(--hero-tab); border-bottom-right-radius: 56px; opacity: .9; }
+@media (max-width: 760px) {
+  .nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; white-space: nowrap; }
+  .nav::-webkit-scrollbar { display: none; }
+  .hero-id::before { bottom: -20px; right: -64px; }
+  .hero::after { top: 150px; height: 64px; }
+}
+@media (max-width: 480px) { .hero-top { --tp: 28px; } }
+
+/* Textos de los proyectos: etiqueta arriba, título y descripción alineados por arriba */
+.project-head { align-items: start; gap: 12px clamp(24px, 6vw, 80px); }
+.project-head > div:first-child { display: contents; }
+.project-head .label { grid-column: 1 / -1; }
+.project-head h3 { margin: 0; }
+.project-head > div:last-child { padding-top: .45rem; }
+@media (max-width: 860px) { .project-head > div:last-child { padding-top: 0; } }
+</style>
+</head>
+<body>
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-id">
+        <strong>Ángela Cruz</strong>
+        <span>Comunicación digital</span>
+      </div>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#especialidades">Habilidades</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="hero-body">
+      <svg class="clip" viewBox="0 0 40 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true" style="color:#C9CED4"><path d="M12 76V26a10 10 0 0 1 20 0v70a14 14 0 0 1-28 0V34"/></svg>
+      <h1>Portfolio</h1>
+      <p class="hero-line">Estrategias y contenidos que conectan de verdad con las audiencias.</p>
+      <p class="hero-mail">angelacruz1505@gmail.com</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <h2>Hola, soy<br>Ángela Cruz</h2>
+          <p>Me apasiona la comunicación corporativa y el marketing digital, y en especial la creación de estrategias y contenidos que conectan de verdad con las audiencias. También me interesa la redacción para medios digitales, donde disfruto contando historias de forma clara y rigurosa, con el objetivo no solo de informar, sino también de inspirar.</p>
+          <p>Mi experiencia en comunicación científica y gestión de redes sociales me ha enseñado a convertir información especializada en contenidos accesibles, atractivos y adaptados a cada canal.</p>
+          <p class="traits">Creativa · Analítica · Estratégica · Resolutiva</p>
+        </div>
+        <div class="polaroid">
+          <img src="img/retrato.jpg" alt="Retrato de Ángela Cruz en un barco, con un puente atirantado al fondo" width="627" height="598">
+        </div>
+      </div>
+      <div class="focus" aria-label="Intereses">
+        <span>Comunicación corporativa</span>
+        <span>Periodismo</span>
+        <span>Marketing digital</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="especialidades">
+    <div class="wrap">
+      <div class="skills-grid">
+        <div>
+          <h3>Áreas de especialización</h3>
+          <ul class="chips">
+            <li>Comunicación estratégica</li>
+            <li>Social media</li>
+            <li>SEO, SEM y análisis</li>
+            <li>Marketing digital</li>
+            <li>Branding y publicidad</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Habilidades</h3>
+          <ul class="chips">
+            <li>Copywriting digital</li>
+            <li>Estrategia de contenidos</li>
+            <li>Diseño gráfico</li>
+            <li>Branding</li>
+            <li>Gestión de redes sociales</li>
+            <li>Storytelling</li>
+            <li>Pensamiento estratégico</li>
+            <li>Adaptabilidad</li>
+            <li>Creatividad</li>
+            <li>Comunicación corporativa</li>
+            <li>SEO y SEM</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Herramientas</h3>
+          <ul class="chips">
+            <li>Photoshop</li>
+            <li>Illustrator</li>
+            <li>Canva</li>
+            <li>Figma</li>
+            <li>DaVinci Resolve</li>
+            <li>CapCut</li>
+            <li>Audacity</li>
+            <li>Flourish</li>
+            <li>WordPress</li>
+            <li>Google Analytics</li>
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Gemini</li>
+            <li>Jira</li>
+            <li>Microsoft 365</li>
+            <li>HTML5</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Experiencia</span>
+      </div>
+      <article class="project">
+        <div class="project-head">
+          <div>
+            <span class="label">Comunicación científica · Redes sociales</span>
+            <h3>Revista Index Comunicación</h3>
+          </div>
+          <div>
+            <p>Diseño gráfico y redacción de las publicaciones de la revista en X y en LinkedIn: convocatorias de monográficos, episodios del podcast, premios y números publicados.</p>
+            <div class="meta"><span>Diseño gráfico</span><span>Redacción</span><span>X</span><span>LinkedIn</span></div>
+          </div>
+        </div>
+        <div class="gallery two">
+          <figure>
+            <button type="button" data-full="img/index-x.jpg" data-alt="Publicaciones de la revista Index Comunicación en X: convocatoria de monográfico y episodio del podcast"><img src="img/index-x.jpg" alt="Publicaciones de la revista Index Comunicación en X: convocatoria de monográfico y episodio del podcast" width="827" height="585" loading="lazy"></button>
+            <figcaption>Diseño gráfico y redacción de las publicaciones en X</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/index-linkedin.jpg" data-alt="Publicaciones de la revista Index Comunicación en LinkedIn: premio a la revista y artículos del monográfico"><img src="img/index-linkedin.jpg" alt="Publicaciones de la revista Index Comunicación en LinkedIn: premio a la revista y artículos del monográfico" width="743" height="578" loading="lazy"></button>
+            <figcaption>Diseño gráfico y redacción de las publicaciones en LinkedIn</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="proyectos" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Mis proyectos</span>
+      </div>
+
+      <article class="project" style="padding-bottom: clamp(48px, 8vw, 88px)">
+        <div class="project-head">
+          <div>
+            <span class="label">Campaña · Social media y exterior</span>
+            <h3>Diseño de campaña para Filmin</h3>
+          </div>
+          <div>
+            <p>Propuesta de campaña para la plataforma de cine bajo el eje «Lo diferente también engancha»: una pieza de exterior, un anuncio para TikTok, un carrusel de Instagram por géneros, una publicación de Instagram y otra para X.</p>
+            <div class="meta"><span>Estrategia</span><span>Diseño gráfico</span><span>Copywriting</span></div>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <button type="button" data-full="img/filmin-marquesina.jpg" data-alt="Mupi de Filmin en una calle de noche con el mensaje «Cuando quieres ver algo diferente»"><img src="img/filmin-marquesina.jpg" alt="Mupi de Filmin en una calle de noche con el mensaje «Cuando quieres ver algo diferente»" width="1206" height="561" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/filmin-tiktok.jpg" data-alt="Anuncio de Filmin en TikTok, «Películas que sorprenden», con 2001: una odisea del espacio"><img src="img/filmin-tiktok.jpg" alt="Anuncio de Filmin en TikTok, «Películas que sorprenden», con 2001: una odisea del espacio" width="566" height="795" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/filmin-instagram.jpg" data-alt="Carrusel de Instagram de Filmin con carteles por género: comedia, thriller, drama y romance"><img src="img/filmin-instagram.jpg" alt="Carrusel de Instagram de Filmin con carteles por género: comedia, thriller, drama y romance" width="834" height="632" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/filmin-post.jpg" data-alt="Publicación de Instagram de Filmin: «No hace falta ser cinéfilo para ver buen cine»"><img src="img/filmin-post.jpg" alt="Publicación de Instagram de Filmin: «No hace falta ser cinéfilo para ver buen cine»" width="577" height="583" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/filmin-x.jpg" data-alt="Publicación de Filmin en X: «¿Y si hoy ves algo nuevo?»"><img src="img/filmin-x.jpg" alt="Publicación de Filmin en X: «¿Y si hoy ves algo nuevo?»" width="460" height="587" loading="lazy"></button>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project" style="padding-block: clamp(48px, 8vw, 88px)">
+        <div class="project-head">
+          <div>
+            <span class="label">Proyecto cultural · Exposición</span>
+            <h3>Estilo sonoro</h3>
+          </div>
+          <div>
+            <p>Proyecto cultural que explora la relación entre música, moda e ideología como formas de expresión de la identidad y transformación social, mediante una propuesta expositiva sensorial que combina sonido, imagen y vestuario para fomentar la reflexión sobre su impacto cultural y social.</p>
+            <div class="meta"><span>Identidad visual</span><span>Cartelería</span><span>Diseño expositivo</span></div>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <button type="button" data-full="img/sonoro-carteles.jpg" data-alt="Carteles de la exposición Estilo sonoro, en rojo y en blanco, sobre un mupi en la calle"><img src="img/sonoro-carteles.jpg" alt="Carteles de la exposición Estilo sonoro, en rojo y en blanco, sobre un mupi en la calle" width="871" height="651" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/sonoro-sala.jpg" data-alt="Vinilo de Estilo sonoro en un pasillo del Museo de la Ciudad de Móstoles"><img src="img/sonoro-sala.jpg" alt="Vinilo de Estilo sonoro en un pasillo del Museo de la Ciudad de Móstoles" width="876" height="461" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/sonoro-1.jpg" data-alt="Sala de la exposición con fotografías en blanco y negro de artistas sobre el escenario"><img src="img/sonoro-1.jpg" alt="Sala de la exposición con fotografías en blanco y negro de artistas sobre el escenario" width="569" height="378" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/sonoro-3.jpg" data-alt="Muro de fotografías en blanco y negro de manifestaciones y visitantes mirando"><img src="img/sonoro-3.jpg" alt="Muro de fotografías en blanco y negro de manifestaciones y visitantes mirando" width="518" height="778" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/sonoro-2.jpg" data-alt="Visitantes frente a una gran fotografía en blanco y negro y dos pantallas"><img src="img/sonoro-2.jpg" alt="Visitantes frente a una gran fotografía en blanco y negro y dos pantallas" width="569" height="376" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/sonoro-4.jpg" data-alt="Sala con imágenes de protestas en blanco y negro a gran formato"><img src="img/sonoro-4.jpg" alt="Sala con imágenes de protestas en blanco y negro a gran formato" width="679" height="455" loading="lazy"></button>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project" style="padding-top: clamp(48px, 8vw, 88px)">
+        <div class="project-head">
+          <div>
+            <span class="label">Trabajo académico · Marketing y Publicidad Digital</span>
+            <h3>Auditoría On Running y Heura</h3>
+          </div>
+          <div>
+            <p>Dossier comparativo de dos campañas con un fuerte posicionamiento y propósito: «Dream On» de On Running y «Avanzando juntos» de Heura. Analiza sus estrategias, su publicidad pagada, sus redes sociales, los sesgos de cada mensaje y sus resultados.</p>
+            <div class="meta"><span>Análisis de campañas</span><span>Redes sociales</span><span>Publicidad pagada</span></div>
+          </div>
+        </div>
+        <div class="gallery two">
+          <figure>
+            <button type="button" data-full="img/audit-portada.jpg" data-alt="Portada del análisis comparativo entre Heura y On Running"><img src="img/audit-portada.jpg" alt="Portada del análisis comparativo entre Heura y On Running" width="1114" height="625" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/audit-intro.jpg" data-alt="Página de introducción del dossier"><img src="img/audit-intro.jpg" alt="Página de introducción del dossier" width="643" height="359" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/audit-ads.jpg" data-alt="Página sobre la publicidad pagada de On Running"><img src="img/audit-ads.jpg" alt="Página sobre la publicidad pagada de On Running" width="643" height="363" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/audit-redes.jpg" data-alt="Página con ejemplos de redes sociales de Heura en Instagram y X"><img src="img/audit-redes.jpg" alt="Página con ejemplos de redes sociales de Heura en Instagram y X" width="1164" height="655" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/audit-sesgos.jpg" data-alt="Página sobre los sesgos de la comunicación de Heura"><img src="img/audit-sesgos.jpg" alt="Página sobre los sesgos de la comunicación de Heura" width="651" height="366" loading="lazy"></button>
+          </figure>
+          <figure>
+            <button type="button" data-full="img/audit-resultados.jpg" data-alt="Página de análisis de resultados de ambas campañas"><img src="img/audit-resultados.jpg" alt="Página de análisis de resultados de ambas campañas" width="659" height="372" loading="lazy"></button>
+          </figure>
+        </div>
+        <div class="findings">
+          <div>
+            <h4>Heura</h4>
+            <p>Alto engagement cualitativo y conversación social. Un tono reivindicativo que genera debate y construye una conexión profunda con una comunidad comprometida.</p>
+          </div>
+          <div>
+            <h4>On Running</h4>
+            <p>Gran alcance y conexión emocional positiva. Una narrativa aspiracional que refuerza el recuerdo de marca, con menor riesgo reputacional.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2>¿Hablamos?</h2>
+      <p>Escríbeme y te cuento más sobre cualquiera de estos proyectos.</p>
+      <div class="mail-row">
+        <span class="mail" id="mail">angelacruz1505@gmail.com</span>
+        <button class="btn" type="button" id="copy">Copiar correo</button>
+        <a class="btn ghost" href="mailto:angelacruz1505@gmail.com">Abrir correo</a>
+      </div>
+      <p class="foot">Ángela Cruz · Comunicación digital</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Imagen ampliada">
+  <button class="close" type="button" id="viewer-close">Cerrar</button>
+  <img id="viewer-img" alt="">
+  <p id="viewer-cap"></p>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('viewer');
+  var img = document.getElementById('viewer-img');
+  var cap = document.getElementById('viewer-cap');
+  document.querySelectorAll('.gallery button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      img.src = b.getAttribute('data-full');
+      img.alt = b.getAttribute('data-alt') || '';
+      cap.textContent = img.alt;
+      if (dlg.showModal) { dlg.showModal(); }
+    });
+  });
+  document.getElementById('viewer-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+
+  var copy = document.getElementById('copy');
+  var mail = document.getElementById('mail');
+  function selectMail() {
+    var r = document.createRange(); r.selectNodeContents(mail);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = 'Copiado'; setTimeout(function () { copy.textContent = 'Copiar correo'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(mail.textContent.trim()).then(done, selectMail);
+    } catch (e) { selectMail(); }
+  });
+})();
+</script>
+</body>
+</html>
